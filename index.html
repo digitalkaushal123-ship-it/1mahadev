@@ -2,7 +2,19 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <meta name="description" content="Download the MAHADEV Android app.">\n    <meta name="theme-color" content="#F9FAFC">\n    <!-- Meta Pixel -->
+    <script>
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)
+      }(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '3682540538575300');
+      fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=3682540538575300&ev=PageView&noscript=1" alt="" /></noscript>
+    <!-- End Meta Pixel -->
     <title>MAHADEV - Official Entertainment App</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -119,15 +131,16 @@
         </p>
 
         <!-- Primary Dark Download Button -->
-        <button 
-            onclick="triggerDownload('Primary Top Button')"
+        <a
+            href="/Mahadev.apk" download="Mahadev.apk"
+            onclick="trackDownload('Primary Top Button')"
             class="w-full mt-6 bg-[#111827] hover:bg-[#1E293B] active:scale-[0.98] text-white font-semibold text-[16px] py-4 px-6 rounded-[18px] shadow-[0_10px_20px_-5px_rgba(17,24,39,0.25)] flex items-center justify-center gap-2.5 transition-all duration-200 cursor-pointer"
         >
             <span>Download App</span>
             <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
             </svg>
-        </button>
+        </a>
 
         <!-- 2x3 Market Timings Grid -->
         <section class="w-full grid grid-cols-2 gap-3.5 mt-7" aria-label="Market Timings">
@@ -206,59 +219,26 @@
     <!-- Sticky Bottom Action Bar -->
     <footer class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-100 py-3.5 px-5 z-40">
         <div class="max-w-md mx-auto">
-            <button 
-                onclick="triggerDownload('Bottom Sticky Button')"
+            <a
+                href="/Mahadev.apk" download="Mahadev.apk"
+                onclick="trackDownload('Bottom Sticky Button')"
                 class="w-full bg-[#4F39F6] hover:bg-[#432DD7] active:scale-[0.98] text-white font-semibold text-[16px] py-4 px-6 rounded-[18px] shadow-[0_10px_22px_-5px_rgba(79,57,246,0.4)] flex items-center justify-center gap-2.5 transition-all duration-200 cursor-pointer"
             >
                 <span>Download MAHADEV App</span>
                 <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
                 </svg>
-            </button>
+            </a>
         </div>
     </footer>
 
-    <!-- Custom Download Status Modal (Replaces alert() cleanly) -->
-    <div id="downloadModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-5 z-50 transition-opacity duration-200">
-        <div class="bg-white rounded-[24px] max-w-sm w-full p-6 text-center shadow-2xl border border-slate-100 transform transition-all">
-            <div class="w-14 h-14 bg-indigo-50 text-[#4F39F6] rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <svg class="w-7 h-7 animate-bounce" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
-                </svg>
-            </div>
-            <h3 class="font-display text-lg font-bold text-slate-900">Downloading MAHADEV App</h3>
-            <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
-                Aapki official <span class="font-semibold text-slate-700">MAHADEV.apk</span> file download ke liye taiyaar hai. Install karne ke liye browser notifications check karein.
-            </p>
-            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden mt-4">
-                <div id="progressBar" class="bg-[#4F39F6] h-full w-0 transition-all duration-700 ease-out rounded-full"></div>
-            </div>
-            <button 
-                onclick="closeModal()"
-                class="mt-5 w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm py-3 rounded-xl transition-colors cursor-pointer"
-            >
-                Done
-            </button>
-        </div>
-    </div>
-
     <script>
-        // Direct APK download. Both download buttons use this handler.
-        const APK_URL = 'https://raw.githubusercontent.com/digitalkaushal123-ship-it/1mahadev/main/Mahadev.apk';
-
-        function triggerDownload(source) {
-            window.location.href = APK_URL;
+        // Track button clicks; the APK is served from this domain.
+        function trackDownload(source) {
+            if (typeof window.fbq === 'function') {
+                window.fbq('trackCustom', 'APKDownloadClick', { button_location: source });
+            }
         }
-
-        function closeModal() {
-            const modal = document.getElementById('downloadModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        document.getElementById('downloadModal').addEventListener('click', function(e) {
-            if (e.target === this) closeModal();
-        });
     </script>
 </body>
 </html>
