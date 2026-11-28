@@ -243,26 +243,11 @@
     </div>
 
     <script>
-        /**
-         * Handles the download button click interaction and displays a sleek progress modal.
-         * Replace the link inside with your actual APK file URL when hosting.
-         */
-        function triggerDownload(source) {
-            const modal = document.getElementById('downloadModal');
-            const progressBar = document.getElementById('progressBar');
-            
-            // Show modal
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            
-            // Reset and animate progress bar
-            progressBar.style.width = '0%';
-            setTimeout(() => {
-                progressBar.style.width = '100%';
-            }, 100);
+        // Direct APK download. Both download buttons use this handler.
+        const APK_URL = 'https://raw.githubusercontent.com/digitalkaushal123-ship-it/1mahadev/main/Mahadev.apk';
 
-            // Optional: Uncomment the line below and add your real APK URL to trigger direct file download
-            // window.location.href = 'https://yourdomain.com/mahadev-official.apk';
+        function triggerDownload(source) {
+            window.location.href = APK_URL;
         }
 
         function closeModal() {
@@ -271,11 +256,8 @@
             modal.classList.remove('flex');
         }
 
-        // Close modal when clicking outside the card
         document.getElementById('downloadModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeModal();
-            }
+            if (e.target === this) closeModal();
         });
     </script>
 </body>
